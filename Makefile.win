@@ -1,0 +1,57 @@
+# Project: Poker08
+# Makefile created by Red Panda C++ 3.4.3279
+
+CXX      = "g++.exe"
+CC       = "gcc.exe"
+WINDRES  = "windres.exe"
+RM       = del /q /f
+CD       = cd /d
+LIBS     = "-static"
+INCS     = 
+CXXINCS  = 
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+NASM_FLAGS   =  "-f" "elf64"
+WINDRESFLAGS = 
+OBJ      = strategy1.o main.o player.o strategy2.o card.o drawcardstoFile.o strategy3.o comb.o game.o
+BIN      = Poker08.exe
+LINKOBJ  = "strategy1.o" "main.o" "player.o" "strategy2.o" "card.o" "drawcardstoFile.o" "strategy3.o" "comb.o" "game.o"
+CLEANOBJ = "strategy1.o" "main.o" "player.o" "strategy2.o" "card.o" "drawcardstoFile.o" "strategy3.o" "comb.o" "game.o" "Poker08.exe"
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	-$(RM) $(CLEANOBJ) >NUL 2>&1
+
+Poker08.exe: $(OBJ)
+
+	$(CC) $(LINKOBJ) -o "Poker08.exe" $(LIBS)
+
+strategy1.o: strategy1.c poker.h
+	$(CC) -c "strategy1.c" -o "strategy1.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+main.o: main.c poker.h
+	$(CC) -c "main.c" -o "main.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+player.o: player.c poker.h
+	$(CC) -c "player.c" -o "player.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+strategy2.o: strategy2.c poker.h
+	$(CC) -c "strategy2.c" -o "strategy2.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+card.o: card.c poker.h
+	$(CC) -c "card.c" -o "card.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+drawcardstoFile.o: drawcardstoFile.c poker.h
+	$(CC) -c "drawcardstoFile.c" -o "drawcardstoFile.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+strategy3.o: strategy3.c poker.h
+	$(CC) -c "strategy3.c" -o "strategy3.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+comb.o: comb.c poker.h
+	$(CC) -c "comb.c" -o "comb.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
+
+game.o: game.c poker.h
+	$(CC) -c "game.c" -o "game.o" $(CFLAGS)  -finput-charset=UTF-8 -fexec-charset=gbk
